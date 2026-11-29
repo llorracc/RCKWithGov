@@ -66,6 +66,7 @@ ACCEPTED_REWRITES = []
 # (the handout's words just before it, handout words, book words, why accepted)
 ACCEPTED_TEXT = [
     ('= 0.08 , the parameters of the RCK', 'handout', 'chapter', 'the handout calls itself a handout, as RamseyCassKoopmans does'),
+    ('This', 'handout', 'chapter', "the footnote with the figure notebook's links, as the line above (TractableBufferStock's says the same)"),
 ]
 
 # The book's links to labels in other chapters, and the address the handout gives each.
@@ -239,6 +240,10 @@ def strip_label(x):
 
 def handout_words(t):
     t = re.sub(COMMENT, '', t, flags=re.M)
+    # A figure note's last words, "[live version]", linked to the footnote with the notebook's links (the book's
+    # caption rule, book #162, in TractableBufferStock's form), and that footnote's label.
+    t = re.sub(r'\\LiveVersion\{[^}]*\}', ' LIVEVERSION ', t)
+    t = re.sub(r'\\footnoteLabel\{[^}]*\}', '', t)
     t = re.sub(r'\\(begin|end)\{itemize\}|\\item\b', '', t)
     t = re.sub(r'\\label\{[^}]*\}', '', t)
     t = re.sub(r'\\eqref\{([^}]*)\}', lambda m: 'EQ' + strip_label(m[1]), t)
@@ -283,6 +288,8 @@ def book_math(s, raw_used):
 
 def book_words(b, raw_used):
     """A page's words, already rewritten into the handout's macro names."""
+    # "[live version]", the link a figure's note ends with: [[live version]](#…) or [\[live version\]](#…).
+    b = re.sub(r'\[(?:\\?\[)live version(?:\\?\])\]\(#[^)]*\)', ' LIVEVERSION ', b)
     b = re.sub(r'^- ', '', b, flags=re.M)  # list items, which the handout writes as \item
     footnotes = {}
 
@@ -292,6 +299,9 @@ def book_words(b, raw_used):
 
     b = re.sub(r'^\[\^([\w-]+)\]:[ \n]((?:.*\n?)(?:(?:[ ]{4}.*|)\n)*)', keep, b, flags=re.M)
     b = re.sub(r'\[\^([\w-]+)\]', lambda m: ' FOOT ' + footnotes.get(m[1], 'MISSING') + ' ENDFOOT ', b)
+    # A figure's directive and every option line under it (:class: among them) are layout, not words, as
+    # TractableBufferStock's check reads them; the next line also drops the :label: lines under math blocks.
+    b = re.sub(r'^:::\{figure\}[^\n]*\n(?::[a-z-]+:[^\n]*\n)*', '', b, flags=re.M)
     b = re.sub(r'^:::\{figure\}.*$|^:name:.*$|^:align:.*$|^:::$|^:label:.*$', '', b, flags=re.M)
     b = re.sub(r'```\{math\}(.*?)```', lambda m: book_math(m[1], raw_used), b, flags=re.S)
     b = b.replace('```', '')
@@ -552,7 +562,7 @@ def main():
         elif i is None:
             problems.append(f'Margin note only in the book: "{" ".join(book_notes[j][:12])} ..."')
         else:
-            compare_words(hand_notes[i], book_notes[j], [], problems,
+            matched |= compare_words(hand_notes[i], book_notes[j], ACCEPTED_TEXT, problems,
                           what=f'Margin note "{" ".join(book_notes[j][:6])} ..."')
     for entry in ACCEPTED_TEXT:
         if entry not in matched:
