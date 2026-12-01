@@ -3,6 +3,129 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.1.2 — 2026-11-30
+
+PATCH: one gloss corrected. Nothing prints differently.
+- **`\balGroEndog`, 𝗀.** Its gloss tied 𝗀 < 𝗋 to finite human wealth alone ("the perfect-foresight chapter's
+  finite-human-wealth form"). The Rebelo 𝖠𝒌 model has no labor income, so no human wealth; there 𝗀 < 𝗋, with
+  𝗀 = ϱ⁻¹(𝗋 − ϑ), is the return impatience condition (RIC), as the RebeloAK chapter names it. Where there is labor
+  income, 𝗀 < 𝗋 is also the finite-human-wealth condition, which is why 𝗀 prints as `\PermGroRte` does. Found in
+  the RebeloAK handout's revival (item A4 of its critique). The owner, in the cc:course-choice session (as relayed
+  by it, from ccarroll), 2026-11-30 10:36:31 EST: "A4. good". The row's 2026-11-18 ruling stays as it is.
+
+## v15.1.1 — 2026-11-28
+
+PATCH: one gloss corrected. Nothing prints differently.
+- **`\DiscFacMaxGICTBS`, β̄_TBS.** Its gloss said "below it the model has a solution", as if the bound were a
+  condition for a solution. It is not: given the RIC, the employed consumer's consumption function exists where
+  the GIC-TBS fails (β ≥ β̄_TBS), because G̊ < R there, so human wealth is finite even if income grew by G̊
+  forever (TractableBufferStock's appendix, "The Δc^e = 0 Locus Exists Under the Weaker GIC-TBS"). The GIC-TBS
+  is the condition for the Δc^e = 0 locus to exist and slope upward, and the gloss now says that. The owner, in
+  the cc:course-choice session (as relayed by it), 2026-11-22 21:02:57 EST, choosing from a menu: "Fix the
+  gloss; keep the label (Recommended)". The label, TractableBufferStock's `eq:GICExistsSoln`, keeps its name.
+  As for capital-share's gloss in v14.2.0, the gloss says when it changed and the row's 2026-11-18 ruling stays.
+
+## v15.1.0 — 2026-11-28
+
+MINOR: the end-of-period macros take the stage notation's names, ending in Cntn. Nothing prints differently and
+nothing is removed: the old names stay as retired aliases.
+- **`\hNrmCntn`** (h_≻) is end-of-period human wealth's macro; `\hNrmEnd` is a retired alias.
+- **`\vCntn`** (v_≻), the shortcuts' name already, is the end-of-period value function's macro; `\vEndFunc` is a
+  retired alias.
+- **New rows:** `\cCntn` (c_≻), the consumed function; `\CCntn` (C_≻) and `\VCntn` (V_≻), the capitals.
+  `\cEndFunc` and `\CEndFunc` stay in `econark-shortcuts.sty` as retired aliases. No shared file defined
+  `\VEndFunc`, so it has no alias.
+- The …Cntn macros are unbraced, as `\vCntn` always was: `\cCntn^{a}` stacks the superscript over the mark, and a
+  period index is written out, `\cFunc_{\cntn,t}`. The retired aliases are braced, so an older `\cEndFunc_{t}`
+  still compiles. They go once no maintained document writes them (SolvingMicroDSOPs still does).
+
+The owner, in the cc_econ-ark-tools session on ccarroll (as relayed), 15:25:07 EST: "we should retire \vEndFunc and
+\CEndFunc and \VEndFunc and \cEndFunc in favor of \vCntn and \CCntn and \VCntn and \cCntn"; in this session,
+19:15:36 EST, giving this session the work; 19:21:20 EST, choosing "Keep as aliases", "Rename to \hNrmCntn" and
+"Push and merge on green".
+
+## v15.0.0 — 2026-11-28
+
+MAJOR: four existing prints change. End-of-period objects carry the subscript ≻ (`\succ`, the shortcuts'
+continuation mark `\cntn`) instead of Fraktur:
+- **`\hNrmEnd`**, end-of-period human wealth: h_≻ (was 𝔥).
+- **`\vEndFunc`**, the end-of-period value function: v_≻ (was 𝔳), the print of the shortcuts' `\vCntn`.
+- **`\cEndFunc`**, the consumed function, and its capital **`\CEndFunc`** (shortcuts only): c_≻ and C_≻ (were 𝔠
+  and ℭ).
+- `\vMultUnemp` (𝔳) loses its scope: 𝔳 no longer prints `\vEndFunc`.
+
+The owner, in this session, 2026-11-27 21:15:06 EST: "Let's use $\hNrm_{>}$ for \hNrmEnd, except I want you to
+use the curly version of $>$ which has a different meaning than raw $>$ (can't remember its name)."; 2026-11-28
+14:57:11 EST: "all three, push and merge". The rule is in terminology.yml.
+
+With a period index, the period joins the subscript last, by the time-index rule of 2026-10-22: h_{≻,t}, written
+`\hNrm_{\succ,t}`. The macros are braced, so a document's older `\hNrmEnd_{t}` or `\cEndFunc_{t}` still compiles,
+printing the mark with t after it, until it is rewritten. Documents that write these: the book's PerfForesightCRRA
+page (`\hNrmEnd`, 3 of 5 uses with t) and UncertaintyRiskAversionAndPrudence page (`\vEndFunc`, 6), and
+BufferStockTheory's solution-method appendix (`\cEndFunc`, 14, with t).
+
+## v14.5.0 — 2026-11-25
+
+MINOR: one addition; nothing prints differently.
+- **`\Rnd` = tilde, random,** now a registry row: an object that includes its shock, written with its deterministic
+  counterpart's macro inside (`\Rnd{\PermGroFac}` = 𝖦̃). `econark-shortcuts.sty` already defined it (`\tilde`), and
+  the row prints the same. The owner, in this session, 14:11:17 EST, choosing from a menu: "Random keeps ~
+  (Recommended)", after his request in the BufferStockTheory-Latest session (as relayed), 13:52:04 EST: "\Rnd is
+  something that should go to the upstream registry". No scope, so under accent-locality a document that also
+  writes the tilde for an object of its own gives that object another mark. BufferStockTheory does this for
+  Harmenberg's measure and its log balanced-growth point.
+
+## v14.4.0 — 2026-11-21
+
+MINOR: one addition, and a note corrected.
+- **`\age` = upright s,** age: periods since birth. An exception to rule C (a number, so italic), at the owner's
+  request in the cc_TractableBufferStock session (as relayed), 13:26:23 EST: "Seek an appropriate upright
+  (nonitalic) letter for age that not already being used for something else", and 13:53:02 EST: "yes, request the
+  \age row". The exception is recorded beside X-B4 in terminology.yml. `\age` was italic z in texmf-local's
+  handout shortcuts, whose `\providecommand` defers to this row; no document on jhu-dell writes it.
+- The lump-sum tax's scope note: BlanchardFiniteHorizon writes no terminal T, so it is inside the scope.
+
+## v14.3.0 — 2026-11-18
+
+MINOR: additions, and two notes corrected. Thirty-four rows: TractableBufferStock's own objects, the end-of-period
+value function `\vEndFunc` and the PIH MPC `\PIHMPC`. The owner, in the cc:course-choice session (as relayed
+by it), 23:03:12 EST: "I accept all of your recommendations", whose item 18 is this batch.
+- **The h-fixed ring family,** `\WGroFachFix` G̊, `\WGroRtehFix` g̊, `\GPFachFix` Þ_G̊, `\GPRtehFix` þ_g̊,
+  `\FHWChFix`, `\GIChFix`, `\DiscFacMaxGIChFix`: scoped away from the survival ring (accent-locality).
+- **The employment labels** `\EmpLbl` (e) and `\UnempLbl` (u), upright by rule C, and `\aNrmE`, `\bNrmE`,
+  `\cNrmE`, `\cNrmU`, `\mNrmE`, `\mNrmU`, `\vNrmE`, `\MPCE`.
+- **Targets** `\cTrgNrm` ĉ, `\bTrgNrm` b̂, `\vTrgNrm` v̂.
+- **Conditions and bounds on β:** `\FHWCWGro`, `\GICWGro`, `\DiscFacMaxRIC`, `\DiscFacMaxGICTBS`,
+  `\DiscFacMaxGICWGro`, `\DiscFacMaxGICWhenFHWCTBSHolds`. No bare `\FHWC` or `\GIC`: BufferStockTheory defines
+  both itself with `\newcommand`.
+- **The model's letters:** `\prudEx` 𝔭, `\cGap` ∇ (scoped from `\DiscFacSprd`), `\cLocusSlope` 𝔷,
+  `\WGroShortfall` 𝔞, `\vMultUnemp` 𝔳 (scoped from `\vEndFunc`).
+- **Siblings:** `\uPPP` u‴, `\vEndFunc` 𝔳, `\PIHMPC` ϰ (scoped from `\kapRent`).
+- Notes: `\UpdatePrb`'s says TractableBufferStock writes Π (`\straight`) in its page and handout; the
+  precautionary-saving row's alias gives `\psavFunc` as `\cancel{\cFunc}`.
+- Not yet: `\straight`, `\GPRteAdj` and `\psavFunc`, which wait on the owner.
+
+## v14.2.0 — 2026-11-18
+
+MINOR: additions, and two notes clarified. Rows for the course's growth module. The owner, in the
+cc:course-choice session (as relayed by it), 07:12:05 EST: "I want you to consult with jd_econ-ark-tools to add
+any new notation you need to the global registry".
+- **`\Knwl` = 𝒦,** the aggregate stock of knowledge (Romer 1986); 07:04:39 EST: "use the 𝒦 for it".
+- **`\BalGroEndog` = 𝖦 and `\balGroEndog` = 𝗀,** the endogenous growth factor and rate, replacing γ
+  (07:06:24 EST: "one of the variants of G/g we are already using"). They print as `\PermGroFac` and
+  `\PermGroRte` on purpose (𝗀 < 𝗋 is the finite-human-wealth form), so they are scoped to documents that
+  write neither (letter-locality).
+- **`\hCap` = 𝗁 and `\hCapAvg` = 𝗁_a,** human capital per worker and its economy-wide average (Lucas 1988).
+- **`\extElas` = η,** the elasticity of a firm's output with respect to an aggregate stock it takes as given.
+- **`\hCapProd` = φ,** the productivity of study time, scoped to documents that write no `\eprem` (φ).
+- **`\labShare` = ν,** labor's Cobb-Douglas exponent (its share only when α + ν = 1).
+- **`\rfreeEff` = 𝗋̊, `\discRteEff` = ϑ̊, `\PDVEff` = ℙ̊,** Blanchard's survival-inclusive rates (𝗋 + 𝖽,
+  ϑ + 𝖽) and the present value at 𝗋̊.
+- **`\SLvl` = 𝑺,** aggregate saving, 𝒀 − 𝑪: a row for the existing generic macro; its rate is 𝗌 (`\savRte`).
+- Glosses: `\kapShare`'s is capital's Cobb-Douglas exponent (its share only under constant returns); the
+  `mpc-min` row's note on `\kap` now says the powerlaw pages' `\kap` is not the shared `\kap` (k); the
+  `\VFuncCts` row's note says the book wrote the object as a raw 𝒱 until the book session converted it.
+
 ## v14.1.0 — 2026-11-17
 
 MINOR: additions only. Seven rows for objects the course defined itself. The owner, in the

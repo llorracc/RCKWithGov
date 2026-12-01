@@ -11,7 +11,7 @@ decentralized RCK economy.
 - **The notebook** `RCKWithGov.ipynb` is an own copy of the book's, which draws both figures (`Figures/`). Run
   it in Colab or Binder from this repo (the links are in the handout), or in the browser from the book's JupyterLite.
 - **Build:** `latexmk` (the `latexmkrc` points TeX at the vendored registry in `@resources/`, econ-ark-tools
-  02e344d5, notation v14.1.0, read-only).
+  7fbc5681, notation v15.1.2, the version the book uses, read-only).
 - **Check against the book:** `./check-book-sync.py` (the book's main on GitHub), or
   `./check-book-sync.py --book-git <clone> --ref <commit>` for an unpushed book commit. It compares the words,
   the notes (a `\marginFootnote` here is a margin note in the book), the links, the citations, the printed
