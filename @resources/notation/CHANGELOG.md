@@ -3,6 +3,280 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.12.0 — 2026-12-22
+
+MINOR: one name for each object the upright f and F stand for; nothing prints differently.
+- **The production functions, unscoped:** `\prodFunc` = f, a production function of one input (the growth chapters'
+  intensive form, f(k) = F(k, 1), and the investment chapters' firm), and `\ProdFunc` = F, the aggregate production
+  function F(K, L). texmf-local's two shortcut files already define both, with braces, which TeX prints the same.
+- **Scoped, each to the pages that write it:** a density `\pdf` = f (Aggregation) and its distribution function
+  `\cdf` = F (Aggregation, Equiprobable and Equiprobable-Returns), and the outer utility function `\uFuncOuter` = f
+  (Habits and ConsAndLaborSupply). The unscoped production functions keep the letter where they meet (letter-locality);
+  none of these pages writes one.
+- **`\fFunc` and `\FFunc` stay in econark-shortcuts.sty** as the plain letters, with no row. The book writes them today
+  for all five objects.
+- **The papers' glyph for a distribution function differs:** econark-shortcuts.sty's `\CDF` and `\FDist` print a
+  calligraphic ℱ, which BufferStockTheory and SolvingMicroDSOPs write; `\cdf`'s row records it. econark-shortcuts.sty's
+  `\fDist` is a density printing the same upright f as `\pdf`.
+- `\revNet`'s and `\fNrm`'s glosses now cite `\prodFunc` for the production function, and `\fNrm`'s conflicts note
+  says this release names each object.
+- The owner, in the cc_course-choice session, typed 2026-12-22 12:53:01 EST: "Use \pdf and \cdf rather than \pdfFunc and
+  \cdfFunc; implement the other names" (checked here with claude-relay-check), answering that session's proposal of
+  `\prodFunc`, `\ProdFunc`, `\pdfFunc`, `\cdfFunc` and `\uFuncOuter`, each printing the letter it prints today.
+
+## v15.11.0 — 2026-12-22
+
+MINOR: rows for dividends and the expectation of their power; nothing prints differently.
+- **Dividends are `\dvdnd` = d** (new row dividend), the course's macro, scoped to the book's asset-pricing chapters that
+  write them, LucasAssetPrice and Bubbles, with their notebooks and the questions on them. `\dvdndPrst` (v15.10.0) is
+  named after it. Italic d is in no other row; `\Debt`'s D, which rule A would read as d's aggregate, is written in
+  neither chapter. texmf-local's `{d}` prints the same as d.
+- `\dvdndPrst`'s conflicts note now says `\dvdnd` has a row.
+- **The expectation of a future dividend's power 1 − ϱ is `\edvdnd` = d̀** (new row dividend-power-expectation), the
+  course's macro, `\grave{\dvdnd}`, scoped to LucasAssetPrice: d̀ ≡ 𝔼_t[d_{t+n}^{1−ϱ}], a constant when dividends are
+  IID. The registry's only grave accent. It goes with `\dvdnd`; the owner was not asked about it by name.
+- The owner, in the cc_course-choice session, typed 2026-12-22 12:09:25 EST: "give \dvdnd a row in the registry."
+  (checked here with claude-relay-check), answering that session's recommendation to give it a row scoped to the
+  asset-pricing chapters.
+
+## v15.10.0 — 2026-12-21
+
+MINOR: names for five letters the book's chapters write raw; no existing macro prints differently.
+- **Four new names, each scoped to the chapter that writes the object,** and each printing what the chapter prints
+  now:
+  - the bubble in an asset's price, `\Bubble` = B (Bubbles, with its notebook): P_t = P\*_t + B_t,
+    𝔼_t[B_{t+1}] = R B_t;
+  - the accelerator, `\accel` = v (InvestmentNotes): I_t = v(C_t − C_{t−1}), Clark's and Samuelson's;
+  - the persistence of dividends, `\dvdndPrst` = τ (LucasAssetPrice): the AR(1) coefficient of log dividends;
+  - capital before depreciation, `\kapPreDepr` = z (the supplemental EntrepreneurPF): z_t ≡ k_{t+1}/ℸ = k_t + i_t.
+- **A row for a macro econark-shortcuts.sty already defines,** which prints the same: output, `\fNrm` = f, the value
+  of the production function f(k), scoped to the investment chapters beside `\jNrm`. The function `\fFunc` (upright
+  f) gets no row: the book writes it for the production function in twelve chapters, but for a density in
+  Aggregation and for a transform of utility in Habits and ConsAndLaborSupply.
+- **Letters these rows share with unscoped rows,** which keep the letter wherever the two meet (letter-locality):
+  B (`\labDisWgt`), v (`\vNrmE`, `\vTrgNrm`), τ (`\taxRte`) and z (`\leisure`). None of the four chapters writes
+  the other object (the book's registry-rules branch at 5795109 and qmodel-names branch at b65192d).
+- **`\deprAllow`'s scope now names `\kapPreDepr`** for EntrepreneurPF's z; what it covers is unchanged.
+- **EntrepreneurPF's m (the firm's money) gets no row:** it is market resources, `\mNrm`, with the same law of
+  motion, m_{t+1} = f_{t+1} + (m_t − i_t − j_t − c_t)R.
+- The owner, in the cc_course-choice session, typed 2026-12-21 21:28:13 EST: "incorporate the names" (checked here
+  with claude-relay-check), answering that session's table of the six objects and their proposed names; for z it
+  had offered `\kapPreDepr` or writing k/ℸ out, and read his answer as the name. It rests on his words of 17:13:22
+  EST: "you should make proposals for what the names in the registry should be".
+
+## v15.9.0 — 2026-12-21
+
+MINOR: the q chapter's objects, for the book's investment chapters; no existing macro prints differently.
+- **Eleven new names**, each scoped to the book's investment chapters (qModel, HallJorgenson, iAndCashFlow,
+  InvestmentNotes, DynanImperfCapMkts, and the supplemental EntrepreneurPF and qRamsey) with their handouts and
+  questions. Each prints what the chapter prints now:
+  - marginal q `\qMrg` = q and Tobin's average Q `\QAvg` = Q (the owner's names);
+  - the price of capital goods `\kapPrice` = 𝖯, and that price after the investment tax credit `\kapPriceNet` = 𝒫
+    (the registry's first `\mathscr`);
+  - after-tax revenues `\revNet` = π, and after-tax spending on investment `\invSpendNet` = ξ;
+  - the combined tax factor `\taxCombFac` = 𝒯, (1 − χ)/(1 − τ), whose inverse is written out;
+  - the adjustment-cost parameter `\AdjCostPar` = ω (the owner's name, as he typed it);
+  - the net investment rate `\netInvRte` = ι, and as a function of q `\netInvFunc` = bold ι (`\pmb`, as `\MPCFunc`);
+  - Hall and Jorgenson's depreciation deductions `\deprAllow` = z, scoped to HallJorgenson and qModel only, since
+    EntrepreneurPF writes z for k_{t+1}/ℸ.
+- **Five rows for macros econark-shortcuts.sty already defines,** which print the same: the firm's value function
+  `\eFunc` = upright e, adjustment costs `\jNrm` = j and their function `\jFunc` = upright j (scoped to the
+  investment chapters), the depreciation factor `\DeprFac` = ℸ and investment `\iNrm` = i (both unscoped; Romer86
+  also writes `\iNrm` for investment).
+- **Letters these rows share with unscoped rows,** which keep the letter wherever the two meet (letter-locality):
+  q (`\qHi`, `\qLo`), ξ (`\tranShkAll`), ω (`\weight`), upright e (`\EmpLbl`), z (`\leisure`) and j (the employment
+  state). π is inflation by convention, so `\revNet` holds only where no inflation is written, as `\RiskPrem` does.
+  At the book's main f2c9e74 no investment chapter writes any of the others.
+- **`\Steady` (a bar) now covers the investment chapters too.** None of them writes a bar or an overline for
+  anything else; their check (ǩ, q̌) came with the 2021 handout, not from the registry.
+- **The course's own names go into the rows' aliases** as retired: `\q`, `\kPrice`, `\kPriceAfterITC`, `\rev`, `\xpend`,
+  `\TaxComb`, `\TaxCombInv`, `\adjPar`, `\vFirm`, `\adj`. None of them is defined in a shared file; the book's
+  `notation/course-local-math.yml` keeps them until their last use goes.
+- **`econark-notation.sty` loads `eucal` for `\mathscr`** (`gen/gen_latex.py`), only where `\mathscr` is undefined, as
+  econark-shortcuts.sty does, so a document that loads the registry alone compiles.
+- The owner, in the cc_course-choice session, typed 2026-12-21 17:13:22 EST: "you should make proposals for what the
+  names in the registry should be", and 17:53:53 EST: "I prefer '\qMrg' and '\QAvg' ; - \PtyAgg; Steady: follow the
+  registry [...] ; \AdjCostPar; always always always take labels from the registry when possible" (both checked here
+  with claude-relay-check). The other names are cc_course-choice's proposals, which he saw then and did not change.
+
+## v15.8.0 — 2026-12-17
+
+MINOR: two new rows for the book's chapter Uncertainty, Risk Aversion, and Prudence; no existing macro prints
+differently.
+- **The Pratt-Arrow risk premium is `\RiskPrem` = π\*** (new row risk-premium-pratt): u(c̄ − π\*) = 𝔼[u(c̄ + ε)],
+  approximately absolute risk aversion times half the variance. Scoped to documents that write no inflation π, under
+  the π convention (2026-11-05), as `\UpdatePrb` is.
+- **Kimball's precautionary premium is `\PrecPrem` = μ\*** (new row precautionary-premium-kimball):
+  u′(c̄ − μ\*) = 𝔼[u′(c̄ + ε)], approximately absolute prudence times half the variance. Scoped to documents that
+  write no `\logmNrmEx` (bold μ), which keeps μ where the two meet (letter-locality).
+- **Both are braced, star included** (`{\pi^{*}}`, `{\mu^{*}}`): they print as the chapter's `\pi^{*}` and `\mu^{*}` in
+  each of its uses, and a power such as `\RiskPrem^{2}` compiles instead of stopping on a double superscript.
+- The term: "precautionary premium" alone stays banned in the powerlaw corpus and buffer-stock expositions
+  (terminology.yml); this row is Kimball's own premium, for pages outside that scope.
+- The owner, in the cc_intertemporal-choice session, typed 2026-12-17 17:11:36 EST (checked here with
+  claude-relay-check): "2. I think \RiskPrem and \PrecPrem should go in the registry, and nothing else from your table
+  of 8". The glyphs are the chapter's, as that session proposed.
+
+## v15.7.0 — 2026-12-16
+
+MINOR: names in code for two of TractableBufferStock's objects; no existing macro prints differently.
+- **G̊ (`\WGroFachFix`) gets the plain name `G_hfix`.**
+- **℧ (`\urate`) gets a row** (new row unemployment-prob-permanent), scoped to TractableBufferStock, with the plain
+  name `p_unemp`. ℘ (`\pZero`) is unchanged: in BST, the probability
+  of an unemployment event that lasts one period.
+- **`plain` also covers a glyph that code cannot read as a name** (README, the schema's note).
+
+## v15.6.0 — 2026-12-10
+
+MINOR: three new rows for labor supply, for the book's Consumption and Labor Supply and RBC-Prescott chapters; no
+existing macro prints differently.
+- **The Frisch elasticity is `\FrischElas` = η** (new row frisch-elasticity), scoped to documents that write no
+  `\extElas`: η stays the externality elasticity wherever the two meet (letter-locality). Neither labor-supply page
+  writes `\extElas`. ConsAndLaborSupply's other η, ζ/(1−ζ), is rewritten there with ζ (`\leiShare`), so it needs no row.
+- **An occupation's wage growth relative to the average is `\WGroFacRel` = 𝛤** (new row wage-growth-relative, scoped
+  to ConsAndLaborSupply): G_i = G𝛤_i, beside roman G (`\WGroFac`). Italic by rule C; the chapter wrote upright Γ.
+- **The weight on the disutility of work is `\labDisWgt` = B** (new row labor-disutility-weight), in
+  u = log c − B l^{1+1/η}/(1+1/η). It prints as the generic `\BNrm` does.
+- The owner, in the cc_ConsAndLaborSupply session (as relayed by it), 2026-12-09 12:56:08 EST: "I think we need a
+  registry entry for the Frisch elasticity, if we don't have one already -- make a suggestion"; 13:08:45 EST: "yes to
+  all registry choices". The relayed draft wrote wage growth as 𝖦; the rows write roman G, as `\WGroFac` prints.
+- Adopted in the econ-ark-tools session: the owner, typed 2026-12-10 before 12:52:26 EST, answering whether to commit,
+  push and merge v15.6.0: "yes to 1, commit push and merge v15.6.0".
+
+## v15.5.1 — 2026-12-02
+
+PATCH: four retired aliases print again exactly as their old names did.
+- **`\TaxLev`, `\TaxRte`, `\tax` and `\riskyELev` lose their braces:** `\TaxLev` = `\TaxLvl` (row
+  lump-sum-tax-retired-name), and in econark-shortcuts.sty `\TaxRte` = `\tax` = `\taxRte`, `\riskyELev` = `\riskyELvl`.
+  Written `{\TaxLvl}` and `{\taxRte}` (v15.4.0, v15.5.0), they moved a subscript right in KaTeX, and so on the web
+  pages: a braced group gets no italic-correction tuck (T_t's t by 0.139 em, τ_t's by 0.113 em). TeX treats a braced
+  single symbol as the symbol, so PDFs did not change, and `\riskyELev` (bold r) moved in neither. Before their
+  retirement each was the bare symbol (T, τ, τ, bold r), which this restores.
+- **README:** a retired alias of a one-symbol macro is written without braces; one of a longer macro keeps them
+  (`\hNrmEnd`, `\vEndFunc`, `\cEndFunc`, `\CEndFunc`, braced since they were added).
+- Found by the book session (cc_intertemporal-choice.github.io, mail 20261202-165442-ccarroll-d26a): 27 of the
+  book's formulas put a subscript on `\TaxLev`; it wrote its 36 uses as `\TaxLvl` instead. Measured here in KaTeX
+  0.16.11 and pdflatex.
+- Adopted in the econ-ark-tools session: the owner, typed before 16:59:53 EST, answering whether to commit, push and merge
+  v15.5.1: "yes".
+
+## v15.5.0 — 2026-12-02
+
+MINOR: new macros and rows for taxes and for Lucas (1988)'s broad capital; no existing macro prints differently.
+- **The tax rate is `\taxRte` = τ** (new row tax-rate), lower case because τ is. The shortcuts' `\TaxRte` and `\tax`
+  become retired aliases of it; all print as before.
+- **`\taxFree` = `\cancel{\taxRte}`** (new row tax-free-share), the after-tax share 1 − τ, lower case like `\taxRte`;
+  it prints as before. The registry has no `\TaxFree`; the course's and texmf-local's move to `\taxFree` in their own
+  sessions.
+- **`econark-notation.sty` now loads `cancel`** (`\RequirePackage{cancel}`), since `\taxFree` is the first row whose
+  expansion needs a package beyond amsmath and amssymb; `gen/gen_latex.py` adds a package only when a row uses its
+  command.
+- **The lump-sum tax is a sans-serif pair:** `\TaxLump` = 𝖳, the total (row lump-sum-tax, revised), and `\taxLump` =
+  𝗍, per capita (new row lump-sum-tax-per-capita), like 𝖱/𝗋 and 𝖶/𝗐. Not bold (the government's quantities stay
+  capitals). Sans-serif keeps them apart from the period's t and T, so the row's scope note about `\prdT` goes.
+- **`\TaxLvl` and `\TaxLev` are retired names that still print plain T** (rows lump-sum-tax-retired-name-lvl and
+  lump-sum-tax-retired-name). They are not redirected to `\TaxLump`, since each use needs the choice of case; the book
+  and the questions move them one by one. Removing them is a MAJOR.
+- The owner, in the cc:course-choice session (as relayed by it), 2026-12-02 12:19:03 EST: "Let's just change \TaxLvl to \Tax so we don't break convention" (`\Tax` was
+  taken: τ in the course-local block); 12:25:49 EST: "since \tau is a lower case variable, I think its macro should be \taxRte not \TaxRte.  And I like your suggestion of creating \TaxLump, but think it should be paired with a lower-case \taxLump for the normalized version, which raises the awkward question of what letter to use that has upper and lower-case manifiestations and is visually distinct from the regular roman t (which is reserved for time).  Propose a variant, probably not typewriter, to use for taxes that is visually distinct from the mathroman t we use for time now."; 12:28:09 EST: "Sans-serif", over Fraktur; 12:29:08 EST:
+  "\TaxFree should also become \taxFree".
+- **Lucas (1988)'s broad capital:** `\kBroad` = `\widehat{\kLvl}` (𝒌̂, new row broad-capital), physical and human
+  capital per worker together, k^α 𝗁^{1−α}, and `\PtyBroad` = `\widehat{\PtyAgg}` (𝖠̂, new row productivity-broad),
+  𝖠 l^{1−α}, so that y = 𝖠̂𝒌̂, Rebelo's 𝖠𝒌 form. Both are built on their base macros, so a change to `\kLvl` or
+  `\PtyAgg` carries through. The wide hat is new to the registry and means only this; the plain hat keeps the
+  target and, scoped, the estimate.
+- **`\kLvl` = 𝒌 gets a row** (new row capital-level), printing as econark-shortcuts.sty already defines it, since
+  `\kBroad` is built on it and every macro a row's expansion uses is itself a row.
+- The owner, in the cc_LucasGrowth session (as relayed by it), 2026-12-02 14:47:09 EST: "Sorry, it shouldn't be $\hat{\kappa}$ it should be $\hat{\kLvl}$"; 15:12:12 EST: "let's use bold italic k, rather than the various other candidates we have considered -- you should use whatever macros the RebeloAK handout uses"; 15:23:27 EST:
+  "\kLvl is now used for two different things in the LucasGrowth handout; that's forbidden.  Maybe we need to use $\hat{\kLvl}$?"; 15:37:42 EST: "What about a wide hat?  Does KaTeX handle that, and MyST?  Because "wide" and "broad" are nearly synonyms ..."; 15:41:43 EST: "OK, I accept your recommendations for adding two registry rows defining \kBroad and \PtyBroad, but want to use the widehat accent for both of them.  Will these be defined recursively, e.g., \newcommand{\PtyBroad}{\widehat{\PtyAgg}}?  Are there good reasons NOT to do that?  (If we do it, then I can globally change the letter A to the letter Z for aggregate productivity with complete consistency across the book just by changing \PtyAgg in one place."
+- Adopted in the econ-ark-tools session: the owner, in the econ-ark-tools session, typed before 16:32:57 EST, answering whether to commit, push and
+  merge v15.5.0 (the tax rows and Lucas's broad capital): "yes".
+
+## v15.4.0 — 2026-12-02
+
+MINOR: additions and two renames that keep the old names; nothing prints differently.
+- **Plain aggregates** `\CNrm` C, `\KNrm` K, `\HNrm` H, `\YNrm` Y and `\LNrm` L get rows, each printing as
+  econark-shortcuts.sty already defines it: italic, the level divided by its normalizer or a quantity nothing
+  normalizes; before normalization the bold level (`\CLvl` 𝑪 …), rule B. A capital stands only where the individual's
+  version shares the page (the course's growth-dsge-one-notation).
+- **BlanchardFiniteHorizon** (corrects v15.3.0's line on it): nothing is bold, since its population is one and nothing
+  grows; its capital is `\kNrm`, as in RamseyCassKoopmans; its aggregates C and H stay plain, beside the individual's
+  c(s,t) and h(s,t). The owner, in the cc:course-choice session (as relayed by it), 2026-11-30 21:23:35 EST: "I'm
+  confused by why you're confused.  Does the Blanchard model involve normalization?  The convention is that
+  normalized variables are italic and the pre-normalization version is boldface."; 21:24:15 EST: "I want BFH's
+  notation to be interchangeable with that of RCK -- I thought I said that before?"
+- **Output and labor:** a raw Y that means output is `\YNrm`, a raw L that means labor `\LNrm`. The owner, in the
+  cc:course-choice session (as relayed by it), 2026-11-30 22:50:07 EST: "Wherever you find output as raw Y, you
+  should at a minimum replace it with \YNrm; similarly for raw L, as \LNrm".
+- **No Lev names:** `\TaxLev` → `\TaxLvl` (row lump-sum-tax; still prints T, plain, like `\mBalLvl`), and the
+  shortcuts' `\riskyELev` → `\riskyELvl` (still bold r; no row). The old names stay as retired aliases, `\TaxLev` with
+  its own row, so documents that write them compile; removing them is a MAJOR. The owner, in the cc:course-choice
+  session (as relayed by it), 2026-12-01 22:51:17 EST: "course-local registry should not use Lev but Lvl.  You
+  understand me?"; 22:56:44 EST: "yes, and the registry's seven Lev names too". Of the seven, the registry defined
+  only these two; `\MLev`, `\SLev`, `\ptyLev`, `\PtyLev` and `\lPtyLev` appear only in notes, which stay as history.
+- **Rule A narrowed in the course's Growth and DSGE parts** (a new convention in `terminology.yml`): quantities are
+  lower case, bold for a level and plain once normalized, and a capital stands only for an aggregate on a page that
+  also has the individual's version; the government's X, T, D stay capitals. Scope: the Growth and DSGE parts and
+  Aiyagari, with their handouts and questions; OLGModel, SocSecAndKAccum and GenAcctsAndGov are left out until
+  reassessed; elsewhere rule A stands. The owner, in the cc:course-choice session (as relayed by it), 2026-11-28
+  14:37:21 EST: "yes to all four, and extend to relevant questions and other handouts"; 14:45:16 EST: "Leave out
+  OLGModel, SocSecAndKAccum, and GenAcctsAndGov for now, but make a todo to reassess them once the Growth and DSGE
+  fixes are in."; 15:05:51 EST: "yes fix all eight, and keep X, T, D".
+- Adopted in the econ-ark-tools session: the owner, in the econ-ark-tools session, typed before 11:18:02 EST, answering whether to commit, push and
+  merge v15.4.0 and whether rule A should carry the growth narrowing: "yes to both". The scope of rule A's narrowing is his ruling's own.
+
+## v15.3.0 — 2026-11-30
+
+MINOR: additions only; nothing that already exists prints differently. From the course's BlanchardFiniteHorizon
+handout and chapter, whose session proposed rows for the objects it writes that had none.
+- **Eleven rows**, each printing as econark-shortcuts.sty already defined it: `\diePrb` 𝖽 (death rate), `\rfree` 𝗋
+  (interest rate), `\deprRte` δ (depreciation rate), `\PDV` ℙ (present value), `\vFunc` and `\VFunc` (upright v and
+  V, the value function), `\wage` 𝗐 and `\Wage` 𝖶 (the wage, a consumer's and aggregate), and `\cNrm` c, `\mNrm` m,
+  `\kNrm` k (consumption, market resources, capital: italic numbers). `\vFunc` was added beside `\VFunc` by the
+  econ-ark-tools session.
+- **No rows for italic C, K, H** in this release. The owner, in the econ-ark-tools session, typed before 21:15:32 EST: "I
+  want to abide by existing standards -- BFH should look typographically just like RCK or ther other growth
+  handouts". (Corrected in v15.4.0: this line went on to say the chapter takes the bold `\CLvl`, `\KLvl`, `\HLvl`
+  "as RamseyCassKoopmans writes its aggregates". That rested on an out-of-date copy of the book; RamseyCassKoopmans
+  writes bold lower-case levels and plain normalized values, and the owner's ruling is in v15.4.0: nothing in
+  BlanchardFiniteHorizon is bold.)
+- **Retired names are recorded** (a rule in the README's schema section): when a document stops writing a name of its
+  own and writes the registry's macro instead, the name goes into that row's `aliases`, with where it was written and
+  when it was retired. Recorded now: `\pDies` (death-rate) and `\Alive` (survival-prob, still defined in
+  econark-shortcuts.sty, where `\LivPrb` is defined through it).
+- **survival-prob's gloss** adds the continuous-time use, ℒ_t^τ, the probability of surviving from t to τ.
+- The owner, in the cc_BlanchardFiniteHorizon session (as relayed by cc:course-choice, which checked it against that
+  transcript), 2026-11-30: 20:53:23 EST "Instead of having a crosswalk, you should see whether there are objects in
+  the handout and chapter that already have references in the registry, and when such references exist you should
+  substitute their macros for whatever BFH is using now."; 20:54:12 EST "If there isn't already a registry entry, you
+  are permitted to suggest one."; 20:55:58 EST "When you retire a handout-specific macro and substitute a registry
+  macro, do you keep a record somehow of the name of the retired macros that have been merged into the canonical one
+  (like, even in the form of a comment)?  If not, you should make a global rule in the econ-ark-tools repo to do
+  that." Adopted here: the owner, in the econ-ark-tools session, answering a menu before 21:15:01 EST: "Push and merge
+  (Recommended)".
+
+## v15.2.0 — 2026-11-30
+
+MINOR: rule C (shape) stated strictly, as a new convention in `terminology.yml` and in the
+`function-vs-quantity-convention` row's gloss. Nothing prints differently.
+- **The rule:** the shape follows what the object is in the model, never how a page happens to write it. A function
+  of the state is upright (or takes its letter's listed exception) and is written with its argument or (·); a
+  number is italic. A function written without its argument is fixed by writing the argument, never by switching
+  to a number's macro. A number's macro (`\vNrm`, `\vLvl`, `\VNrm`, `\VLvl`) is only for a value at a point, and
+  the page says what it is the value of. When unsure, ask the owner; never guess toward italic.
+- **The carve-out narrowed to Greek.** The row's sentence "A letter that names ONLY a function needs no upright form
+  (the gap g, Greek functions)" now says a Latin letter naming a function is upright even when it names nothing
+  else; a Greek one prints bold (rule C's exception: `\MPCFunc`, `\chiFunc`). Its Latin example, the gap g, left the
+  registry in v5.0.0, and the owner's words name no Latin exception ("functions are upright Roman letters").
+- **Why:** a critique of the course's BlanchardFiniteHorizon chapter, which writes its value function without an
+  argument (`\VFunc_{t} = max{…}`), proposed the italic number `\VNrm_{t}`, and it was taken. The owner, in the
+  cc:course-choice session (as relayed by it, from ccarroll), 2026-11-30 11:13:23 EST: "S3: Our universal
+  notational convention is that functions are upright Roman letters, and quantities are italic.  Your change makes
+  the value function render as a scalar quantity instead of a function.  Wherever that notational convention is
+  set, reinforce the strictness with which we want to implement it, so this kind of mistake will be less likely in
+  the future." Adopted here: the owner, in the econ-ark-tools session, typed before 12:09:30 EST, answering whether to
+  commit, push and merge v15.2.0: "yes".
+
 ## v15.1.2 — 2026-11-30
 
 PATCH: one gloss corrected. Nothing prints differently.
